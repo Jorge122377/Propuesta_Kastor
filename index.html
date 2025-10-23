@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Propuesta de acompañamiento – Kastor Mobiliario</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #ffffff;
+      color: #222;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Logo y cabecera */
+    header {
+      text-align: center;
+      padding: 35px 20px;
+      background: #000;
+      color: white;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      color: white;
+    }
+    .logo span {
+      color: #A52A2A; /* Rojo vino corporativo */
+    }
+    header h1 {
+      font-size: 24px;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+    header p {
+      font-size: 16px;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .section {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border: 1px solid #eee;
+    }
+    .section h2 {
+      font-size: 22px;
+      margin-bottom: 18px;
+      color: #000;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Diagnóstico Preliminar - Una sola fila */
+    .diagnostic-title {
+      text-align: center;
+      color: #A52A2A;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .diagnostic-subtitle {
+      text-align: center;
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+    .diagnostic-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .diagnostic-card {
+      flex: 0 0 calc(20% - 15px);
+      min-width: 180px;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border: 1px solid #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .diagnostic-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      color: #A52A2A;
+    }
+    .diagnostic-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #000;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .diagnostic-card p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* Pilares con colores Kastor */
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .pillar {
+      flex: 1;
+      min-width: 280px;
+      padding: 22px;
+      border-radius: 10px;
+      color: white;
+      font-family: 'Open Sans', sans-serif;
+    }
+    .pillar h3 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .pillar h4 {
+      font-size: 14px;
+      margin: 12px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+    }
+    .pillar ul {
+      padding-left: 20px;
+      font-size: 13.5px;
+    }
+    .pillar li {
+      margin-bottom: 5px;
+    }
+    .p1 { background: linear-gradient(135deg, #A52A2A, #8B0000); } /* Rojo vino */
+    .p2 { background: linear-gradient(135deg, #222222, #000000); }   /* Negro elegante */
+    .p3 { background: linear-gradient(135deg, #333333, #111111); } /* Gris oscuro */
+
+    .methodology {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .meth-item {
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+      padding: 12px 8px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      font-size: 14px;
+      border: 1px solid #ddd;
+      color: #333;
+    }
+
+    .pricing {
+      text-align: center;
+      background: #fcf8f8;
+      border-radius: 10px;
+      padding: 25px;
+      border: 1px solid #f0d5d5;
+    }
+    .pricing h3 {
+      color: #A52A2A;
+      margin-bottom: 15px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .price-table {
+      display: inline-block;
+      text-align: left;
+      margin-top: 10px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 15px;
+    }
+    .price-total {
+      font-weight: bold;
+      font-size: 19px;
+      color: #000;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 2px dashed #ccc;
+    }
+
+    .cta {
+      background: #000;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 10px;
+      color: white;
+    }
+    .cta p {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 16px;
+      color: #222;
+      font-weight: 600;
+      border-top: 1px solid #eee;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo">K<span>A</span>STOR</div>
+    <h1>Propuesta de Implementación Estratégica</h1>
+    <p>Rentabilidad sostenible – Transformación operativa en 6 meses</p>
+  </header>
+
+  <div class="section">
+    <h2>Diagnóstico Preliminar: 5 Puntos Críticos</h2>
+    <p class="diagnostic-subtitle">
+      El análisis inicial reveló cinco áreas de oportunidad clave que impactan directamente en la competitividad y rentabilidad. Estos "dolores" operativos son la causa raíz de la brecha entre el esfuerzo de ventas y los resultados financieros.
+    </p>
+    <div class="diagnostic-grid">
+      <div class="diagnostic-card">
+        <div class="diagnostic-icon">❓</div>
+        <h3>Capacidad No Definida</h3>
+        <p>Incertidumbre sobre la capacidad real de producción.</p>
+      </div>
+      <div class="diagnostic-card">
+        <div class="diagnostic-icon">💸</div>
+        <h3>Precios No Competitivos</h3>
+        <p>Cotizaciones sistemáticamente más caras que la competencia.</p>
+      </div>
+      <div class="diagnostic-card">
+        <div class="diagnostic-icon">⏳</div>
+        <h3>Lentitud Comercial</h3>
+        <p>Demoras significativas en la respuesta a solicitudes de cotización.</p>
+      </div>
+      <div class="diagnostic-card">
+        <div class="diagnostic-icon">🔗</div>
+        <h3>Falta de Estándares</h3>
+        <p>Ausencia de flujos de trabajo definidos, generando inconsistencia.</p>
+      </div>
+      <div class="diagnostic-card">
+        <div class="diagnostic-icon">🚚</div>
+        <h3>Sobrecostos Externos</h3>
+        <p>Costos recurrentes no controlados en actividades tercerizadas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Tres Pilares de Transformación</h2>
+    <div class="pillars">
+      <div class="pillar p1">
+        <h3>1. Victorias Tempranas<br><small>(Meses 1–2)</small></h3>
+        <h4>Entregables</h4>
+        <ul>
+          <li>Flujo visual de cotización (infografía)</li>
+          <li>Plantilla estandarizada con márgenes objetivo</li>
+          <li>Diagnóstico rápido de 3 sobrecostos</li>
+          <li>Mapa de capacidad preliminar</li>
+          <li>Lista de acciones con ROI estimado</li>
+        </ul>
+      </div>
+      <div class="pillar p2">
+        <h3>2. Consolidación Operativa<br><small>(Meses 3–4)</small></h3>
+        <h4>Entregables</h4>
+        <ul>
+          <li>Reporte de capacidad instalada real</li>
+          <li>Flujos rediseñados: producción, logística</li>
+          <li>Análisis comparativo técnico</li>
+          <li>Modelo de costeo por proyecto</li>
+          <li>Recomendaciones de tercerización óptima</li>
+        </ul>
+      </div>
+      <div class="pillar p3">
+        <h3>3. Transformación Sostenible<br><small>(Meses 5–6)</small></h3>
+        <h4>Entregables</h4>
+        <ul>
+          <li>Modelo operativo estandarizado</li>
+          <li>Hoja de ruta de inversión en tecnología (CNC, etc.)</li>
+          <li>Tablero de control gerencial (KPIs)</li>
+          <li>Material de capacitación para líderes</li>
+          <li>Plan de escalabilidad y márgenes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Metodología de Trabajo</h2>
+    <div class="methodology">
+      <div class="meth-item">🔍 Diagnóstico Rápido</div>
+      <div class="meth-item">👥 Talleres con Equipo</div>
+      <div class="meth-item">📊 Datos Reales (2024–2025)</div>
+      <div class="meth-item">🖼️ Infografías Claras</div>
+      <div class="meth-item">✅ Validación Mensual</div>
+    </div>
+  </div>
+
+  <div class="section pricing">
+    <h3>Propuesta Económica – Inversión Escalonada</h3>
+    <div class="price-table">
+      <div class="price-row">
+        <span>Meses 1–2: Victorias Tempranas</span>
+        <span>$6.000.000 COP/mes</span>
+      </div>
+      <div class="price-row">
+        <span>Meses 3–6: Consolidación + Transformación</span>
+        <span>$8.000.000 COP/mes</span>
+      </div>
+      <div class="price-total">
+        <strong>Total (6 meses): $44.000.000 COP</strong>
+      </div>
+    </div>
+    <p style="margin-top: 12px; font-size: 14px; color: #555;">
+      El incremento refleja mayor profundidad: análisis cuantitativo, rediseño de procesos, benchmark técnico y acompañamiento en implementación.
+    </p>
+  </div>
+
+  <div class="cta">
+    <p>📅 Próximo paso: Reunión de alineamiento para priorizar acciones y definir cronograma detallado.</p>
+  </div>
+
+ <div style="text-align: center; margin: 20px 0;">
+    <button onclick="window.print()" style="
+      background: #A52A2A;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      font-family: 'Montserrat', sans-serif;
+    ">
+      📥 Descargar como PDF
+    </button>
+    <p style="font-size: 13px; color: #666; margin-top: 8px;">
+      Al hacer clic, selecciona "Guardar como PDF" en la ventana de impresión.
+    </p>
+  </div>
+
+  <footer>
+    Propuesta elaborada por Jorge Enrique Bravo Rojas
+  </footer>
+</div>
+
+<script>
+  // Opcional: mejora la vista al imprimir
+  window.addEventListener('beforeprint', () => {
+    document.body.style.background = '#fff';
+    const sections = document.querySelectorAll('.section, header, .cta, footer');
+    sections.forEach(el => el.style.boxShadow = 'none');
+  });
+</script>
